@@ -8,19 +8,23 @@ export const AuthProvider = ({ children }) => {
   );
 
   const signup = (email, password) => {
-    const newUser = { id: Date.now(), email, password };
-    localStorage.setItem("user", JSON.stringify(newUser));
-    setUser(newUser);
-  };
+  const newUser = { id: Date.now(), email, password };
+
+  localStorage.setItem("registeredUser", JSON.stringify(newUser));
+};
+
 
   const login = (email, password) => {
-    const stored = JSON.parse(localStorage.getItem("user"));
-    if (stored && stored.email === email && stored.password === password) {
-      setUser(stored);
-      return true;
-    }
-    return false;
-  };
+  const stored = JSON.parse(localStorage.getItem("registeredUser"));
+
+  if (stored && stored.email === email && stored.password === password) {
+    localStorage.setItem("user", JSON.stringify(stored));
+    setUser(stored);
+    return true;
+  }
+  return false;
+};
+
 
   const logout = () => {
     localStorage.removeItem("user");

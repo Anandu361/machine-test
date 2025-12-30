@@ -7,11 +7,36 @@ export default function Navbar() {
   if (!user) return null;
 
   return (
-    <nav>
-      <Link to="/dashboard">Dashboard</Link>
-      <Link to="/add">Add Medicine</Link>
-      <Link to="/medicines">Medicines</Link>
-      <button onClick={logout}>Logout</button>
-    </nav>
+    <div style={{ margin: 0, padding: 0 }}>
+      <nav className="navbar navbar-expand-lg bg-dark mb-4" >
+        <div className="container-fluid">
+
+          <ul className="navbar-nav mx-auto d-flex align-items-center gap-4">
+            <li className="nav-item">
+              <Link className="nav-link text-white" to="/add">
+                Add Medicine
+              </Link>
+            </li>
+
+            <li className="nav-item">
+              <Link className="nav-link text-white" to="/medicines">
+                Medicines
+              </Link>
+            </li>
+
+            <li className="nav-item">
+              <button
+                className="btn btn-link nav-link text-danger"
+                onClick={logout}
+              >
+                Logout
+              </button>
+            </li>
+          </ul>
+
+        </div>
+      </nav>
+    </div>
+
   );
 }

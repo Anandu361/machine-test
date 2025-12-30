@@ -1,29 +1,29 @@
 import { Routes, Route } from "react-router-dom";
-import Login from "./pages/Login";
 import Signup from "./pages/Signup";
-import Dashboard from "./pages/Dashboard";
+import Login from "./pages/Login";
 import AddMedicine from "./pages/AddMedicine";
 import EditMedicine from "./pages/EditMedicine";
 import MedicineList from "./pages/MedicineList";
 import ProtectedRoute from "./components/ProtectedRoute";
-import Navbar from "./components/Navbar";
+import ProtectedLayout from "./components/ProtectedLayout";
 
 function App() {
   return (
-    <>
-      <Navbar />
-      <Routes>
-        <Route path="/" element={<Login />} />
-        <Route path="/signup" element={<Signup />} />
+    <Routes>
+      {/* Public routes */}
+      <Route path="/" element={<Signup />} />
+      <Route path="/login" element={<Login />} />
 
-        <Route element={<ProtectedRoute />}>
-          <Route path="/dashboard" element={<Dashboard />} />
+      {/* Auth check */}
+      <Route element={<ProtectedRoute />}>
+        {/* Layout after auth */}
+        <Route element={<ProtectedLayout />}>
           <Route path="/add" element={<AddMedicine />} />
           <Route path="/medicines" element={<MedicineList />} />
           <Route path="/edit/:id" element={<EditMedicine />} />
         </Route>
-      </Routes>
-    </>
+      </Route>
+    </Routes>
   );
 }
 
